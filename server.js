@@ -36,6 +36,17 @@ function badRequest(message) {
   return error;
 }
 
+function hasAmadeusCredentials() {
+  const clientId = process.env.AMADEUS_CLIENT_ID?.trim();
+  const clientSecret = process.env.AMADEUS_CLIENT_SECRET?.trim();
+  return Boolean(
+    clientId
+    && clientSecret
+    && clientId !== "your_client_id"
+    && clientSecret !== "your_client_secret",
+  );
+}
+
 function parseSearch(body) {
   const search = body;
   const airport = /^[A-Z]{3}$/;
@@ -85,26 +96,36 @@ function parseSearch(body) {
 }
 
 async function getAccessToken() {
-  if (!process.env.AMADEUS_CLIENT_ID || !process.env.AMADEUS_CLIENT_SECRET) {
-    const error = new Error("Live search is not configured yet. Add your Amadeus API credentials to .env.");
+  if (!hasAmadeusCredentials()) {
+    const error = new Error("Add your Amadeus client ID and secret to the server-side .env file to enable live search.");
     error.status = 503;
     throw error;
   }
   if (cachedToken && Date.now() < tokenExpiresAt) return cachedToken;
 
+  const clientId = process.env.AMADEUS_CLIENT_ID.trim();
+  const clientSecret = process.env.AMADEUS_CLIENT_SECRET.trim();
   const response = await fetch(new URL("/v1/security/oauth2/token", baseUrl), {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       grant_type: "client_credentials",
-      client_id: process.env.AMADEUS_CLIENT_ID,
-      client_secret: process.env.AMADEUS_CLIENT_SECRET,
+      client_id: clientId,
+      client_secret: clientSecret,
     }),
     signal: AbortSignal.timeout(10_000),
   });
-  const payload = await response.json();
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error(`Amadeus authentication failed (HTTP ${response.status}). Check the credentials and API environment.`);
+  }
   if (!response.ok || !payload.access_token) {
-    throw new Error(payload.error_description || "Could not authenticate with Amadeus.");
+    const message = payload.error === "invalid_client"
+      ? "Amadeus rejected the client ID or secret. Check that they match the selected API environment."
+      : `Amadeus authentication failed (HTTP ${response.status}). Check the credentials and API environment.`;
+    throw new Error(message);
   }
 
   cachedToken = payload.access_token;
@@ -205,7 +226,7 @@ function demoOffers(search) {
 }
 
 async function searchFlights(search) {
-  if (!process.env.AMADEUS_CLIENT_ID || !process.env.AMADEUS_CLIENT_SECRET) {
+  if (!hasAmadeusCredentials()) {
     return demoOffers(search);
   }
   const token = await getAccessToken();
@@ -239,14 +260,14 @@ async function handleRequest(request, response) {
   const url = new URL(request.url, `http://${request.headers.host}`);
 
   if (request.method === "GET" && url.pathname === "/api/status") {
-    if (!process.env.AMADEUS_CLIENT_ID || !process.env.AMADEUS_CLIENT_SECRET) {
+    if (!hasAmadeusCredentials()) {
       sendJson(response, 200, {
         provider: "Demo",
         dataMode: "demo",
         authenticated: false,
         liveSearchReady: false,
         demo: true,
-        error: "Demo fares are active. Add Amadeus credentials for live inventory.",
+        error: "Demo fares are shown. Add real Amadeus credentials to the server-side .env file for live inventory.",
       });
       return;
     }
