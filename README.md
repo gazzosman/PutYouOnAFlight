@@ -11,7 +11,11 @@ A responsive flight-search page that compares live airline fares through the Ama
 
 The default API URL uses Amadeus production inventory. Production credentials and production access from Amadeus are required for live fares. For test credentials and test inventory, set `AMADEUS_BASE_URL=https://test.api.amadeus.com`. Search uses three-letter airport codes, US dollar prices, and searches up to 50 offers. Without real credentials, the local app returns clearly labeled demo fares.
 
-GitHub Pages hosts only the static page and cannot run this Node.js API or safely store Amadeus credentials. The Pages version therefore uses demo fares. To provide live fares on a public site, deploy `server.js` to a trusted Node.js host, set the Amadeus credentials as that host's environment secrets, and serve the frontend/API through that backend. Never place Amadeus credentials in `app.js`, HTML, or public GitHub Actions variables.
+## GitHub Pages
+
+The site deploys to [https://gazzosman.github.io/PutYouOnAFlight/](https://gazzosman.github.io/PutYouOnAFlight/) on pushes to `main` through the **Deploy to GitHub Pages** workflow. If Pages is not enabled for the repository yet, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+
+GitHub Pages hosts only the static page and cannot run this Node.js API or safely store Amadeus credentials. The Pages version therefore uses clearly labeled demo fares, not live inventory. To provide live fares on a public site, deploy `server.js` to a trusted Node.js host, set the Amadeus credentials as that host's environment secrets, and serve the frontend/API through that backend. Never place Amadeus credentials in `app.js`, HTML, or public GitHub Actions variables.
 
 ## API
 

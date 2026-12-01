@@ -102,6 +102,14 @@ function isStaticDemoHost() {
 }
 
 async function updateApiStatus() {
+  if (isStaticDemoHost()) {
+    apiStatus.classList.remove("status-live", "status-test", "status-offline");
+    apiStatus.classList.add("status-demo");
+    apiStatusLabel.textContent = "DEMO FARES";
+    resultStatus.textContent = "Demo inventory is active—not live fares.";
+    return;
+  }
+
   try {
     const response = await fetch("/api/status", { cache: "no-store" });
     const status = await response.json();
@@ -124,16 +132,10 @@ async function updateApiStatus() {
       resultStatus.textContent = status.error || "Amadeus API is not ready.";
     }
   } catch {
-    apiStatus.classList.remove("status-live", "status-test", "status-offline");
-    if (isStaticDemoHost()) {
-      apiStatus.classList.add("status-demo");
-      apiStatusLabel.textContent = "DEMO FARES";
-      resultStatus.textContent = "Demo inventory is active—not live fares.";
-    } else {
-      apiStatus.classList.add("status-offline");
-      apiStatusLabel.textContent = "API UNAVAILABLE";
-      resultStatus.textContent = "Could not check Amadeus API status.";
-    }
+    apiStatus.classList.remove("status-live", "status-test", "status-demo");
+    apiStatus.classList.add("status-offline");
+    apiStatusLabel.textContent = "API UNAVAILABLE";
+    resultStatus.textContent = "Could not check Amadeus API status.";
   }
 }
 
@@ -375,8 +377,13 @@ form.addEventListener("submit", async (event) => {
 
   submitButton.disabled = true;
   submitButton.querySelector("span:first-child").textContent = "Searching...";
-  resultStatus.innerHTML = '<span class="loading-spinner" style="width:12px;height:12px;margin:0;border-width:1px"></span> Checking live fares';
-  resultCount.textContent = "Comparing live fares across airlines...";
+  const staticDemo = isStaticDemoHost();
+  resultStatus.innerHTML = staticDemo
+    ? '<span class="loading-spinner" style="width:12px;height:12px;margin:0;border-width:1px"></span> Preparing demo fares'
+    : '<span class="loading-spinner" style="width:12px;height:12px;margin:0;border-width:1px"></span> Checking live fares';
+  resultCount.textContent = staticDemo
+    ? "Preparing demo flight options..."
+    : "Comparing live fares across airlines...";
   resultList.innerHTML = '<div class="loading-state"><span class="loading-spinner"></span>Finding the fares worth getting out of bed for...</div>';
   setFiltersEnabled(false);
 
