@@ -10,6 +10,7 @@
     <script src="/app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#search-form">Skip to flight search</a>
     <header class="topbar">
       <a class="brand" href="/" aria-label="Lift home">
         <span class="brand-mark" aria-hidden="true">
@@ -27,75 +28,106 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-grid"></div>
         <div class="hero-content">
-          <p class="eyebrow"><span class="eyebrow-line"></span> A better way to get going</p>
-          <h1 id="hero-title">Go somewhere<br>that <em>moves you.</em></h1>
-          <p class="hero-copy">The best trips start with the right flight.<br>Compare real-time fares from top airlines.</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Your next trip starts here</p>
+          <h1 id="hero-title">Find a flight<br>that <em>fits your plans.</em></h1>
+          <p class="hero-copy">Compare flight options by price, travel time, and stops.<br>Choose a route and dates to get started.</p>
           <div class="hero-note">
             <span class="note-icon" aria-hidden="true">✳</span>
-            <span>More exploring. Less overpaying.</span>
+            <span>Clear options. Better journeys.</span>
           </div>
         </div>
-        <div class="hero-orbit" aria-hidden="true">
-          <div class="orbit-ring orbit-ring-one"></div>
-          <div class="orbit-ring orbit-ring-two"></div>
-          <div class="orbit-dot"></div>
-          <div class="orbit-label"><span>YOUR NEXT<br>ADVENTURE</span><b>↗</b></div>
-          <div class="orbit-coord">40° 42' 46.2" N<br>74° 00' 21.0" W</div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="hero-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 178 -220 0 300 178)" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D3F27A" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#D3F27A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="300" cy="178" r="178" fill="url(#hero-glow)"/>
+            <circle cx="385" cy="78" r="29" fill="#D3F27A" fill-opacity=".92"/>
+            <circle cx="385" cy="78" r="42" stroke="#D3F27A" stroke-opacity=".22"/>
+            <path d="M58 266C126 259 144 135 248 145c80 8 103 83 207-29" stroke="#D3F27A" stroke-dasharray="3 8" stroke-linecap="round" stroke-width="2"/>
+            <path d="M0 302c61-40 112-36 169-10s105 24 164-3 116-20 187 8v63H0v-58Z" fill="#496F58" fill-opacity=".55"/>
+            <path d="M0 326c62-27 117-30 177-9s108 20 164 0 114-16 179 4v39H0v-34Z" fill="#658A68" fill-opacity=".52"/>
+            <path d="M101 197c8-16 33-16 40 1m-25-8c4-8 17-8 21 1" stroke="#D7E2D9" stroke-linecap="round" stroke-opacity=".7" stroke-width="2"/>
+            <path d="M344 229c7-13 26-13 32 1m-19-8c4-7 14-7 17 1" stroke="#D7E2D9" stroke-linecap="round" stroke-opacity=".55" stroke-width="2"/>
+            <circle cx="58" cy="266" r="7" fill="#D3F27A"/>
+            <circle cx="58" cy="266" r="14" stroke="#D3F27A" stroke-opacity=".32"/>
+            <circle cx="455" cy="116" r="7" fill="#D3F27A"/>
+            <circle cx="455" cy="116" r="14" stroke="#D3F27A" stroke-opacity=".32"/>
+            <path d="M260 147 278 194l43 22-4 9-44-14-6 57-11 7-12-66-43-8-7-9 44-12 11-45 11 12Z" fill="#F4F7EF" stroke="#1D382C" stroke-linejoin="round" stroke-width="2" transform="rotate(-35 258 184)"/>
+            <path d="m155 106 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#D3F27A" fill-opacity=".9"/>
+            <path d="m465 205 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#D3F27A" fill-opacity=".65"/>
+          </svg>
+          <div class="art-label art-label-origin"><span class="art-code">JFK</span><span><small>TAKE OFF</small><strong>New York</strong></span></div>
+          <div class="art-label art-label-destination"><span class="art-code">LHR</span><span><small>YOUR NEXT STOP</small><strong>London</strong></span></div>
         </div>
+      </section>
 
+      <section class="search-section" aria-labelledby="search-title">
         <form class="search-panel" id="search-form">
+          <div class="search-intro">
+            <div>
+              <p class="section-kicker">PLAN YOUR JOURNEY</p>
+              <h2 id="search-title">Search flights</h2>
+            </div>
+            <p>Enter your airports and travel dates. You can refine the results next.</p>
+          </div>
           <div class="trip-switch" role="group" aria-label="Trip type">
-            <button type="button" class="trip-option is-active" data-trip="roundtrip" aria-pressed="true">↔ &nbsp;Round trip</button>
-            <button type="button" class="trip-option" data-trip="oneway" aria-pressed="false">→ &nbsp;One way</button>
+            <button type="button" class="trip-option is-active" data-trip="roundtrip" aria-pressed="true">Round trip</button>
+            <button type="button" class="trip-option" data-trip="oneway" aria-pressed="false">One way</button>
           </div>
           <div class="search-fields">
-            <label class="field location-field">
-              <span class="field-label">FROM</span>
-              <span class="field-entry"><span class="field-symbol" aria-hidden="true">◉</span><input name="origin" value="JFK" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="Departure airport code" required><span class="field-city">New York</span></span>
-            </label>
-            <button class="swap-button" type="button" id="swap-airports" aria-label="Swap departure and arrival airports">⇄</button>
-            <label class="field location-field destination-field">
-              <span class="field-label">TO</span>
-              <span class="field-entry"><span class="field-symbol destination-symbol" aria-hidden="true">◎</span><input name="destination" value="LHR" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="Arrival airport code" required><span class="field-city">London</span></span>
-            </label>
+            <div class="route-fields">
+              <label class="field location-field">
+                <span class="field-label">From</span>
+                <span class="field-entry"><span class="field-symbol" aria-hidden="true">◉</span><input name="origin" value="JFK" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="Departure airport code" placeholder="JFK" required><span class="field-city">New York</span></span>
+              </label>
+              <button class="swap-button" type="button" id="swap-airports" aria-label="Swap departure and arrival airports">⇄</button>
+              <label class="field location-field destination-field">
+                <span class="field-label">To</span>
+                <span class="field-entry"><span class="field-symbol destination-symbol" aria-hidden="true">◎</span><input name="destination" value="LHR" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="Arrival airport code" placeholder="LHR" required><span class="field-city">London</span></span>
+              </label>
+            </div>
             <label class="field date-field">
-              <span class="field-label">DEPART</span>
+              <span class="field-label">Departure</span>
               <span class="field-entry date-entry"><input name="departureDate" type="date" required aria-label="Departure date"></span>
             </label>
             <label class="field date-field return-field">
-              <span class="field-label">RETURN</span>
+              <span class="field-label">Return</span>
               <span class="field-entry date-entry"><input name="returnDate" type="date" aria-label="Return date"></span>
             </label>
             <label class="field travelers-field">
-              <span class="field-label">TRAVELERS</span>
-              <span class="field-entry select-entry"><select name="adults" aria-label="Number of travelers">
-                <option value="1">1 traveler</option><option value="2">2 travelers</option><option value="3">3 travelers</option><option value="4">4 travelers</option><option value="5">5 travelers</option><option value="6">6 travelers</option><option value="7">7 travelers</option><option value="8">8 travelers</option><option value="9">9 travelers</option>
+              <span class="field-label">Adults</span>
+              <span class="field-entry select-entry"><select name="adults" aria-label="Number of adults">
+                <option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option><option value="7">7 adults</option><option value="8">8 adults</option><option value="9">9 adults</option>
               </select><span class="select-chevron">⌄</span></span>
             </label>
             <label class="field cabin-field">
-              <span class="field-label">CABIN</span>
+              <span class="field-label">Cabin class</span>
               <span class="field-entry select-entry"><select name="travelClass" aria-label="Cabin class">
                 <option value="ECONOMY">Economy</option><option value="PREMIUM_ECONOMY">Premium economy</option><option value="BUSINESS">Business</option><option value="FIRST">First class</option>
               </select><span class="select-chevron">⌄</span></span>
             </label>
-            <button class="search-button" type="submit"><span>Find flights</span><span class="search-arrow" aria-hidden="true">↗</span></button>
+            <button class="search-button" type="submit"><span>Search flights</span><span class="search-arrow" aria-hidden="true">↗</span></button>
           </div>
-          <div class="search-foot"><span><span class="secure-mark">✳</span> Prices from trusted airlines, all in one place.</span><span>Free to search <b>·</b> No hidden fees</span></div>
+          <div class="search-foot"><span><span class="secure-mark">✳</span> Your search is free. Prices may change before booking.</span><span>Credentials stay on the server</span></div>
         </form>
       </section>
 
       <section class="results-section" id="results" aria-labelledby="results-title">
         <div class="results-heading">
           <div>
-            <p class="section-kicker">THE GOOD PART</p>
-            <h2 id="results-title">Your next trip, <em>sorted.</em></h2>
+            <p class="section-kicker">FLIGHT OPTIONS</p>
+            <h2 id="results-title">Compare your options</h2>
           </div>
-          <div class="results-status" id="results-status"><span class="status-spark">✳</span> Checking Amadeus production API…</div>
+          <div class="results-status" id="results-status"><span class="status-spark">✳</span> Checking flight search availability…</div>
         </div>
 
         <div class="results-layout">
           <aside class="filters" aria-label="Filter flight results">
-            <div class="filter-heading"><span>Refine your search</span><button type="button" id="clear-filters">Reset</button></div>
+            <div class="filter-heading"><span>Filters</span><button type="button" id="clear-filters">Clear all</button></div>
             <div class="filter-group">
               <label class="filter-title" for="max-price">Max price <span id="max-price-label">Any</span></label>
               <input id="max-price" class="price-range" type="range" min="100" max="3000" step="50" value="3000" disabled>
@@ -121,10 +153,18 @@
             </div>
             <div id="flight-list" class="flight-list" aria-live="polite">
               <div class="empty-state">
-                <div class="empty-art" aria-hidden="true"><span>✳</span><i></i><b>↗</b></div>
-                <h3>The world is closer than you think.</h3>
-                <p>Enter your route and dates above to uncover live fares from airlines around the world.</p>
-                <span class="empty-prompt">YOUR NEXT CHAPTER STARTS HERE</span>
+                <div class="empty-art" aria-hidden="true">
+                  <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 66C36 61 39 28 64 29c19 1 26 19 43-9" stroke="#91B563" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="2"/>
+                    <circle cx="15" cy="66" r="5" fill="#91B563"/>
+                    <circle cx="107" cy="20" r="5" fill="#D7A975"/>
+                    <path d="m62 28 7 18 16 8-2 4-16-5-2 20-4 2-4-23-16-3-3-4 16-4 4-17 4 4Z" fill="#59794D" transform="rotate(-30 61 48)"/>
+                    <circle cx="91" cy="65" r="13" stroke="#D9E3CE"/>
+                    <circle cx="91" cy="65" r="3" fill="#D9E3CE"/>
+                  </svg>
+                </div>
+                <h3>Where would you like to go?</h3>
+                <p>Choose your route and dates above, then select <strong>Search flights</strong> to see available options.</p>
               </div>
             </div>
             <p class="results-disclaimer">Fares are provided by Amadeus and may change. Check with the airline or your preferred travel provider before booking.</p>

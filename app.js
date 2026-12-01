@@ -150,6 +150,7 @@ form.elements.departureDate.min = localDate(0);
 form.elements.departureDate.value = localDate(30);
 returnField.min = localDate(0);
 returnField.value = localDate(37);
+returnField.required = true;
 
 tripOptions.forEach((button) => {
   button.addEventListener("click", () => {
@@ -442,6 +443,6 @@ form.addEventListener("submit", async (event) => {
     setFiltersEnabled(false);
   } finally {
     submitButton.disabled = false;
-    submitButton.querySelector("span:first-child").textContent = "Find flights";
+    submitButton.querySelector("span:first-child").textContent = "Search flights";
   }
 });
