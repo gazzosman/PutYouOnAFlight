@@ -14,15 +14,39 @@ let offers = [];
 let currentCurrency = "USD";
 let tripType = "roundtrip";
 
+const airportCities = {
+  JFK: "New York",
+  LHR: "London",
+  LAX: "Los Angeles",
+  SFO: "San Francisco",
+  ORD: "Chicago",
+  ATL: "Atlanta",
+  DFW: "Dallas",
+  MIA: "Miami",
+  SEA: "Seattle",
+  BOS: "Boston",
+  CDG: "Paris",
+  AMS: "Amsterdam",
+  FRA: "Frankfurt",
+  NRT: "Tokyo",
+  HND: "Tokyo",
+  SIN: "Singapore",
+  DXB: "Dubai",
+};
+
 async function updateApiStatus() {
   try {
     const response = await fetch("/api/status", { cache: "no-store" });
     const status = await response.json();
-    apiStatus.classList.remove("status-live", "status-test", "status-offline");
+    apiStatus.classList.remove("status-live", "status-test", "status-demo", "status-offline");
     if (status.liveSearchReady) {
       apiStatus.classList.add("status-live");
       apiStatusLabel.textContent = "LIVE API READY";
       resultStatus.innerHTML = '<span class="status-spark">✳</span> Amadeus production API is ready for live fares';
+    } else if (status.demo) {
+      apiStatus.classList.add("status-demo");
+      apiStatusLabel.textContent = "DEMO FARES";
+      resultStatus.textContent = "Demo inventory is active—not live fares.";
     } else if (status.authenticated) {
       apiStatus.classList.add("status-test");
       apiStatusLabel.textContent = "TEST DATA";
@@ -80,13 +104,24 @@ document.querySelector("#swap-airports").addEventListener("click", () => {
   [origin.value, destination.value] = [destination.value, origin.value];
   origin.dispatchEvent(new Event("input"));
   destination.dispatchEvent(new Event("input"));
+  updateAirportCities();
 });
 
 form.querySelectorAll('input[name="origin"], input[name="destination"]').forEach((input) => {
   input.addEventListener("input", () => {
     input.value = input.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3);
+    updateAirportCities();
   });
 });
+
+function updateAirportCities() {
+  const origin = form.elements.origin.value;
+  const destination = form.elements.destination.value;
+  form.querySelector('[name="origin"]').closest(".location-field").querySelector(".field-city").textContent =
+    airportCities[origin] || origin || "Airport";
+  form.querySelector('[name="destination"]').closest(".location-field").querySelector(".field-city").textContent =
+    airportCities[destination] || destination || "Airport";
+}
 
 function money(value) {
   return new Intl.NumberFormat(undefined, {
@@ -293,6 +328,11 @@ form.addEventListener("submit", async (event) => {
       apiStatus.classList.add("status-live");
       apiStatusLabel.textContent = "LIVE RESULTS";
       resultStatus.innerHTML = `<span class="status-spark">✳</span> ${offers.length ? "Production fares received just now" : "No production fares found for these dates"}`;
+    } else if (payload.dataMode === "demo") {
+      apiStatus.classList.remove("status-live", "status-test", "status-offline");
+      apiStatus.classList.add("status-demo");
+      apiStatusLabel.textContent = "DEMO RESULTS";
+      resultStatus.textContent = "Demo fares shown—not live inventory.";
     } else {
       apiStatus.classList.remove("status-live", "status-offline");
       apiStatus.classList.add("status-test");
