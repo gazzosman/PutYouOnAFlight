@@ -141,7 +141,73 @@ function normalizeOffer(offer, dictionaries) {
   };
 }
 
+function demoOffers(search) {
+  const carriers = [
+    { code: "UA", name: "United Airlines" },
+    { code: "DL", name: "Delta" },
+    { code: "BA", name: "British Airways" },
+    { code: "AF", name: "Air France" },
+  ];
+  const departureHour = [8, 10, 13, 17];
+  const durations = ["PT7H20M", "PT8H05M", "PT6H55M", "PT9H15M"];
+  const prices = [468, 512, 579, 624];
+
+  return {
+    offers: carriers.map((carrier, index) => {
+      const departure = new Date(`${search.departureDate}T${String(departureHour[index]).padStart(2, "0")}:15:00Z`).toISOString();
+      const arrival = new Date(Date.parse(departure) + (390 + index * 45) * 60_000).toISOString();
+      const segments = [{
+        from: search.originLocationCode,
+        to: search.destinationLocationCode,
+        departure,
+        arrival,
+        carrier: carrier.code,
+        flightNumber: `${carrier.code}${120 + index * 37}`,
+      }];
+      const outbound = {
+        duration: durations[index],
+        stops: index === 3 ? 1 : 0,
+        segments,
+      };
+      let inbound = null;
+      if (search.returnDate) {
+        const inboundDeparture = new Date(`${search.returnDate}T${String(15 - index).padStart(2, "0")}:30:00Z`).toISOString();
+        const inboundArrival = new Date(Date.parse(inboundDeparture) + (390 + index * 45) * 60_000).toISOString();
+        inbound = {
+          duration: durations[index],
+          stops: index === 3 ? 1 : 0,
+          segments: [{
+            from: search.destinationLocationCode,
+            to: search.originLocationCode,
+            departure: inboundDeparture,
+            arrival: inboundArrival,
+            carrier: carrier.code,
+            flightNumber: `${carrier.code}${220 + index * 37}`,
+          }],
+        };
+      }
+      return {
+        id: `demo-${carrier.code}-${index}`,
+        price: prices[index] * Math.max(1, search.adults),
+        currency: "USD",
+        airlineCode: carrier.code,
+        airline: carrier.name,
+        outbound,
+        inbound,
+      };
+    }),
+    currency: "USD",
+    count: 4,
+    provider: "Demo",
+    dataMode: "demo",
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
 async function searchFlights(search) {
+  if (!process.env.AMADEUS_CLIENT_ID || !process.env.AMADEUS_CLIENT_SECRET) {
+    return demoOffers(search);
+  }
   const token = await getAccessToken();
   const url = new URL("/v2/shopping/flight-offers", baseUrl);
   for (const [key, value] of Object.entries(search)) {
@@ -173,6 +239,17 @@ async function handleRequest(request, response) {
   const url = new URL(request.url, `http://${request.headers.host}`);
 
   if (request.method === "GET" && url.pathname === "/api/status") {
+    if (!process.env.AMADEUS_CLIENT_ID || !process.env.AMADEUS_CLIENT_SECRET) {
+      sendJson(response, 200, {
+        provider: "Demo",
+        dataMode: "demo",
+        authenticated: false,
+        liveSearchReady: false,
+        demo: true,
+        error: "Demo fares are active. Add Amadeus credentials for live inventory.",
+      });
+      return;
+    }
     try {
       await getAccessToken();
       sendJson(response, 200, {
