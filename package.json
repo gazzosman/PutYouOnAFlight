@@ -1,0 +1,13 @@
+{
+  "name": "put-you-on-a-flight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A live flight-fare search powered by Amadeus",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

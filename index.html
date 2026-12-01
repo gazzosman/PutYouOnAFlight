@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <meta name="description" content="Compare live flight prices and find the best way to get there.">
+    <title>Lift — Find your way out there</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Lift home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M5 19.5 26.5 8l-8 17-3.1-7.3L5 19.5Z" fill="currentColor"/><path d="m15.4 17.7 11.1-9.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>lift<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-indicator"><span></span> LIVE FARES</span>
+        <a class="top-link" href="#results">Explore fares <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A better way to get going</p>
+          <h1 id="hero-title">Go somewhere<br>that <em>moves you.</em></h1>
+          <p class="hero-copy">The best trips start with the right flight.<br>Compare real-time fares from top airlines.</p>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <span>More exploring. Less overpaying.</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-one"></div>
+          <div class="orbit-ring orbit-ring-two"></div>
+          <div class="orbit-dot"></div>
+          <div class="orbit-label"><span>YOUR NEXT<br>ADVENTURE</span><b>↗</b></div>
+          <div class="orbit-coord">40° 42' 46.2" N<br>74° 00' 21.0" W</div>
+        </div>
+
+        <form class="search-panel" id="search-form">
+          <div class="trip-switch" role="group" aria-label="Trip type">
+            <button type="button" class="trip-option is-active" data-trip="roundtrip" aria-pressed="true">↔ &nbsp;Round trip</button>
+            <button type="button" class="trip-option" data-trip="oneway" aria-pressed="false">→ &nbsp;One way</button>
+          </div>
+          <div class="search-fields">
+            <label class="field location-field">
+              <span class="field-label">FROM</span>
+              <span class="field-entry"><span class="field-symbol" aria-hidden="true">◉</span><input name="origin" value="JFK" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="Departure airport code" required><span class="field-city">New York</span></span>
+            </label>
+            <button class="swap-button" type="button" id="swap-airports" aria-label="Swap departure and arrival airports">⇄</button>
+            <label class="field location-field destination-field">
+              <span class="field-label">TO</span>
+              <span class="field-entry"><span class="field-symbol destination-symbol" aria-hidden="true">◎</span><input name="destination" value="LHR" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="Arrival airport code" required><span class="field-city">London</span></span>
+            </label>
+            <label class="field date-field">
+              <span class="field-label">DEPART</span>
+              <span class="field-entry date-entry"><input name="departureDate" type="date" required aria-label="Departure date"></span>
+            </label>
+            <label class="field date-field return-field">
+              <span class="field-label">RETURN</span>
+              <span class="field-entry date-entry"><input name="returnDate" type="date" aria-label="Return date"></span>
+            </label>
+            <label class="field travelers-field">
+              <span class="field-label">TRAVELERS</span>
+              <span class="field-entry select-entry"><select name="adults" aria-label="Number of travelers">
+                <option value="1">1 traveler</option><option value="2">2 travelers</option><option value="3">3 travelers</option><option value="4">4 travelers</option><option value="5">5 travelers</option><option value="6">6 travelers</option><option value="7">7 travelers</option><option value="8">8 travelers</option><option value="9">9 travelers</option>
+              </select><span class="select-chevron">⌄</span></span>
+            </label>
+            <label class="field cabin-field">
+              <span class="field-label">CABIN</span>
+              <span class="field-entry select-entry"><select name="travelClass" aria-label="Cabin class">
+                <option value="ECONOMY">Economy</option><option value="PREMIUM_ECONOMY">Premium economy</option><option value="BUSINESS">Business</option><option value="FIRST">First class</option>
+              </select><span class="select-chevron">⌄</span></span>
+            </label>
+            <button class="search-button" type="submit"><span>Find flights</span><span class="search-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <div class="search-foot"><span><span class="secure-mark">✳</span> Prices from trusted airlines, all in one place.</span><span>Free to search <b>·</b> No hidden fees</span></div>
+        </form>
+      </section>
+
+      <section class="results-section" id="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="section-kicker">THE GOOD PART</p>
+            <h2 id="results-title">Your next trip, <em>sorted.</em></h2>
+          </div>
+          <div class="results-status" id="results-status"><span class="status-spark">✳</span> Live prices, ready when you are</div>
+        </div>
+
+        <div class="results-layout">
+          <aside class="filters" aria-label="Filter flight results">
+            <div class="filter-heading"><span>Refine your search</span><button type="button" id="clear-filters">Reset</button></div>
+            <div class="filter-group">
+              <label class="filter-title" for="max-price">Max price <span id="max-price-label">Any</span></label>
+              <input id="max-price" class="price-range" type="range" min="100" max="3000" step="50" value="3000" disabled>
+              <div class="range-ends"><span>$100</span><span>$3,000+</span></div>
+            </div>
+            <div class="filter-group stops-group">
+              <p class="filter-title">Stops</p>
+              <label class="check-row"><input type="checkbox" name="stops" value="0" disabled><span class="custom-check"></span>Nonstop <span class="check-hint">0 stops</span></label>
+              <label class="check-row"><input type="checkbox" name="stops" value="1" disabled><span class="custom-check"></span>1 stop <span class="check-hint">1 stop</span></label>
+              <label class="check-row"><input type="checkbox" name="stops" value="2" disabled><span class="custom-check"></span>2+ stops <span class="check-hint">2+ stops</span></label>
+            </div>
+            <div class="filter-group airlines-group">
+              <p class="filter-title">Airlines</p>
+              <div id="airline-filters" class="airline-options"><span class="filter-placeholder">Airlines appear with results</span></div>
+            </div>
+            <div class="filter-tip"><span aria-hidden="true">✳</span><p><strong>Good to know</strong><br>Prices can change quickly. Book when you find your fare.</p></div>
+          </aside>
+
+          <div class="flight-results">
+            <div class="results-toolbar">
+              <p id="result-count" aria-live="polite">Ready to explore? Pick your dates and we’ll find the fares.</p>
+              <label class="sort-control">Sort by <select id="sort-select" aria-label="Sort flights by"><option value="price">Lowest price</option><option value="duration">Shortest trip</option><option value="departure">Departure time</option></select></label>
+            </div>
+            <div id="flight-list" class="flight-list" aria-live="polite">
+              <div class="empty-state">
+                <div class="empty-art" aria-hidden="true"><span>✳</span><i></i><b>↗</b></div>
+                <h3>The world is closer than you think.</h3>
+                <p>Enter your route and dates above to uncover live fares from airlines around the world.</p>
+                <span class="empty-prompt">YOUR NEXT CHAPTER STARTS HERE</span>
+              </div>
+            </div>
+            <p class="results-disclaimer">Fares are provided by Amadeus and may change. Check with the airline or your preferred travel provider before booking.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">✳</span><span>lift<span class="brand-period">.</span></span></a><span>Take the scenic route.</span><span>Flight search, made lighter.</span></footer>
+  </body>
+</html>
