@@ -34,6 +34,73 @@ const airportCities = {
   DXB: "Dubai",
 };
 
+function demoOffers(search) {
+  const carriers = [
+    { code: "UA", name: "United Airlines" },
+    { code: "DL", name: "Delta" },
+    { code: "BA", name: "British Airways" },
+    { code: "AF", name: "Air France" },
+  ];
+  const departureHours = [8, 10, 13, 17];
+  const durations = ["PT7H20M", "PT8H05M", "PT6H55M", "PT9H15M"];
+  const prices = [468, 512, 579, 624];
+  const adults = Number(search.adults) || 1;
+
+  return {
+    offers: carriers.map((carrier, index) => {
+      const departure = new Date(`${search.departureDate}T${String(departureHours[index]).padStart(2, "0")}:15:00Z`).toISOString();
+      const arrival = new Date(Date.parse(departure) + (390 + index * 45) * 60_000).toISOString();
+      const outbound = {
+        duration: durations[index],
+        stops: index === 3 ? 1 : 0,
+        segments: [{
+          from: search.origin,
+          to: search.destination,
+          departure,
+          arrival,
+          carrier: carrier.code,
+          flightNumber: `${carrier.code}${120 + index * 37}`,
+        }],
+      };
+      let inbound = null;
+      if (search.returnDate) {
+        const inboundDeparture = new Date(`${search.returnDate}T${String(15 - index).padStart(2, "0")}:30:00Z`).toISOString();
+        const inboundArrival = new Date(Date.parse(inboundDeparture) + (390 + index * 45) * 60_000).toISOString();
+        inbound = {
+          duration: durations[index],
+          stops: index === 3 ? 1 : 0,
+          segments: [{
+            from: search.destination,
+            to: search.origin,
+            departure: inboundDeparture,
+            arrival: inboundArrival,
+            carrier: carrier.code,
+            flightNumber: `${carrier.code}${220 + index * 37}`,
+          }],
+        };
+      }
+      return {
+        id: `demo-${carrier.code}-${index}`,
+        price: prices[index] * adults,
+        currency: "USD",
+        airlineCode: carrier.code,
+        airline: carrier.name,
+        outbound,
+        inbound,
+      };
+    }),
+    currency: "USD",
+    count: 4,
+    provider: "Demo",
+    dataMode: "demo",
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
+function isStaticDemoHost() {
+  return window.location.hostname.endsWith(".github.io");
+}
+
 async function updateApiStatus() {
   try {
     const response = await fetch("/api/status", { cache: "no-store" });
@@ -57,10 +124,16 @@ async function updateApiStatus() {
       resultStatus.textContent = status.error || "Amadeus API is not ready.";
     }
   } catch {
-    apiStatus.classList.remove("status-live", "status-test");
-    apiStatus.classList.add("status-offline");
-    apiStatusLabel.textContent = "API UNAVAILABLE";
-    resultStatus.textContent = "Could not check Amadeus API status.";
+    apiStatus.classList.remove("status-live", "status-test", "status-offline");
+    if (isStaticDemoHost()) {
+      apiStatus.classList.add("status-demo");
+      apiStatusLabel.textContent = "DEMO FARES";
+      resultStatus.textContent = "Demo inventory is active—not live fares.";
+    } else {
+      apiStatus.classList.add("status-offline");
+      apiStatusLabel.textContent = "API UNAVAILABLE";
+      resultStatus.textContent = "Could not check Amadeus API status.";
+    }
   }
 }
 
@@ -307,13 +380,19 @@ form.addEventListener("submit", async (event) => {
   setFiltersEnabled(false);
 
   try {
-    const response = await fetch("/api/flight-search", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(search),
-    });
-    const payload = await response.json();
-    if (!response.ok) throw new Error(payload.error || "Flight search failed. Please try again.");
+    let payload;
+    if (isStaticDemoHost()) {
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      payload = demoOffers(search);
+    } else {
+      const response = await fetch("/api/flight-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(search),
+      });
+      payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Flight search failed. Please try again.");
+    }
     offers = payload.offers;
     currentCurrency = payload.currency;
     maxPrice.value = maxPrice.max;
