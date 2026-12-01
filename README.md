@@ -13,7 +13,7 @@ The default API URL uses Amadeus production inventory. Production credentials an
 
 ## GitHub Pages
 
-The site deploys to [https://gazzosman.github.io/PutYouOnAFlight/](https://gazzosman.github.io/PutYouOnAFlight/) on pushes to `main` through the **Deploy to GitHub Pages** workflow. If Pages is not enabled for the repository yet, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+The site is published at [https://gazzosman.github.io/PutYouOnAFlight/](https://gazzosman.github.io/PutYouOnAFlight/) from the `main` branch root. Pushing changes to `main` automatically updates the site.
 
 GitHub Pages hosts only the static page and cannot run this Node.js API or safely store Amadeus credentials. The Pages version therefore uses clearly labeled demo fares, not live inventory. To provide live fares on a public site, deploy `server.js` to a trusted Node.js host, set the Amadeus credentials as that host's environment secrets, and serve the frontend/API through that backend. Never place Amadeus credentials in `app.js`, HTML, or public GitHub Actions variables.
 
