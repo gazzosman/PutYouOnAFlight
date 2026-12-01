@@ -29,6 +29,7 @@ button, select { cursor: pointer; }
 .live-indicator > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: #88bd4d; box-shadow: 0 0 0 4px #e8f0db; }
 .live-indicator.status-live > span:first-child { background: #88bd4d; box-shadow: 0 0 0 4px #e8f0db; }
 .live-indicator.status-test > span:first-child { background: #daa752; box-shadow: 0 0 0 4px #f6efdf; }
+.live-indicator.status-demo > span:first-child { background: #7ea0bd; box-shadow: 0 0 0 4px #edf3f7; }
 .live-indicator.status-offline > span:first-child { background: #c97b6b; box-shadow: 0 0 0 4px #f5e8e4; }
 .top-link { color: var(--ink); text-decoration: none; letter-spacing: .01em; font-family: var(--sans); font-size: 12px; text-transform: none; }
 .top-link span { margin-left: 6px; color: #83aa4e; }
@@ -126,7 +127,7 @@ button, select { cursor: pointer; }
 .empty-state p { max-width: 340px; margin: 0; color: #86918a; font-size: 10px; line-height: 1.7; }
 .empty-prompt { margin-top: 21px; color: #9aa79a; font: 400 8px var(--mono); letter-spacing: .1em; }
 .results-disclaimer { margin: 13px 0 0; color: #9aa39d; font-size: 9px; }
-.flight-card { display: grid; grid-template-columns: minmax(110px, .9fr) minmax(220px, 1.8fr) minmax(110px,.9fr) 125px; align-items: center; gap: 13px; min-height: 115px; padding: 18px 19px; border: 1px solid #e6eae5; border-radius: 6px; background: #fff; transition: box-shadow .2s, border-color .2s; }
+.flight-card { display: grid; grid-template-columns: minmax(110px,.9fr) minmax(220px,1.8fr) minmax(110px,.9fr) 125px 105px; align-items: center; gap: 13px; min-height: 115px; padding: 18px 19px; border: 1px solid #e6eae5; border-radius: 6px; background: #fff; transition: box-shadow .2s, border-color .2s; }
 .flight-card:hover { border-color: #d1ddc2; box-shadow: 0 6px 20px rgba(35,55,43,.05); }
 .airline-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .airline-avatar { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border: 1px solid #e8ece6; border-radius: 50%; background: #fbfcfa; color: #58744d; font: 500 9px var(--mono); }
@@ -164,13 +165,18 @@ button, select { cursor: pointer; }
 .footer-brand .brand-mark { color: #90b25f; font-size: 21px; }
 
 @media (max-width: 1100px) {
-  .search-fields { grid-template-columns: minmax(120px,1fr) 20px minmax(120px,1fr) minmax(120px,1fr) minmax(120px,1fr); }
-  .travelers-field, .cabin-field { grid-row: 2; }
-  .search-button { grid-column: 5; grid-row: 2; min-height: 50px; }
+  .search-fields { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .location-field { grid-column: span 2; }
+  .swap-button { grid-column: 3; grid-row: 1; }
+  .destination-field { grid-column: span 2; }
+  .date-field { grid-column: span 2; }
+  .travelers-field { grid-column: span 2; }
+  .cabin-field { grid-column: span 2; }
+  .search-button { grid-column: span 2; min-height: 50px; }
   .search-panel { bottom: -99px; }
   .hero { min-height: 555px; }
   .results-section { padding-top: 148px; }
-  .flight-card { grid-template-columns: minmax(100px,.8fr) minmax(180px,1.6fr) minmax(80px,.7fr) 105px; gap: 9px; padding: 15px 12px; }
+  .flight-card { grid-template-columns: minmax(100px,.8fr) minmax(180px,1.6fr) minmax(80px,.7fr) 105px 105px; gap: 9px; padding: 15px 12px; }
 }
 @media (max-width: 760px) {
   .topbar { height: 64px; padding: 0 5%; }
