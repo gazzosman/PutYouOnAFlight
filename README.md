@@ -8,7 +8,7 @@ A responsive flight-search page that compares live airline fares through the Ama
 2. Set `AMADEUS_CLIENT_ID` and `AMADEUS_CLIENT_SECRET` in `.env`. Keep credentials server-side; do not put them in browser code or commit `.env`.
 3. Run `npm start` and open [http://localhost:3000](http://localhost:3000).
 
-The default API URL uses Amadeus test credentials and test inventory. For production credentials, set `AMADEUS_BASE_URL=https://api.amadeus.com`. Search uses three-letter airport codes, US dollar prices, and searches up to 50 offers. The page is ready to use visually without credentials, but live searches require a configured API account.
+The default API URL uses Amadeus production inventory. Production credentials and production access from Amadeus are required for live fares. For test credentials and test inventory, set `AMADEUS_BASE_URL=https://test.api.amadeus.com`. Search uses three-letter airport codes, US dollar prices, and searches up to 50 offers. The page is ready to use visually without credentials, but searches require a configured API account.
 
 ## API
 

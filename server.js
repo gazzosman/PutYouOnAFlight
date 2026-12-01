@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT || 3000);
 const allowedAmadeusHosts = new Set(["api.amadeus.com", "test.api.amadeus.com"]);
-const baseUrl = new URL(process.env.AMADEUS_BASE_URL || "https://test.api.amadeus.com");
+const baseUrl = new URL(process.env.AMADEUS_BASE_URL || "https://api.amadeus.com");
 
 if (baseUrl.protocol !== "https:" || !allowedAmadeusHosts.has(baseUrl.hostname)) {
   throw new Error("AMADEUS_BASE_URL must use https://api.amadeus.com or https://test.api.amadeus.com");
