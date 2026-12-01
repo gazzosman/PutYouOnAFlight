@@ -2,6 +2,8 @@ const form = document.querySelector("#search-form");
 const resultList = document.querySelector("#flight-list");
 const resultCount = document.querySelector("#result-count");
 const resultStatus = document.querySelector("#results-status");
+const apiStatus = document.querySelector("#api-status");
+const apiStatusLabel = document.querySelector("#api-status-label");
 const maxPrice = document.querySelector("#max-price");
 const maxPriceLabel = document.querySelector("#max-price-label");
 const airlineFilters = document.querySelector("#airline-filters");
@@ -11,6 +13,34 @@ const returnField = form.elements.returnDate;
 let offers = [];
 let currentCurrency = "USD";
 let tripType = "roundtrip";
+
+async function updateApiStatus() {
+  try {
+    const response = await fetch("/api/status", { cache: "no-store" });
+    const status = await response.json();
+    apiStatus.classList.remove("status-live", "status-test", "status-offline");
+    if (status.liveSearchReady) {
+      apiStatus.classList.add("status-live");
+      apiStatusLabel.textContent = "LIVE API READY";
+      resultStatus.innerHTML = '<span class="status-spark">✳</span> Amadeus production API is ready for live fares';
+    } else if (status.authenticated) {
+      apiStatus.classList.add("status-test");
+      apiStatusLabel.textContent = "TEST DATA";
+      resultStatus.textContent = "Amadeus test inventory is active—not live fares.";
+    } else {
+      apiStatus.classList.add("status-offline");
+      apiStatusLabel.textContent = status.dataMode === "test" ? "TEST API OFFLINE" : "SETUP REQUIRED";
+      resultStatus.textContent = status.error || "Amadeus API is not ready.";
+    }
+  } catch {
+    apiStatus.classList.remove("status-live", "status-test");
+    apiStatus.classList.add("status-offline");
+    apiStatusLabel.textContent = "API UNAVAILABLE";
+    resultStatus.textContent = "Could not check Amadeus API status.";
+  }
+}
+
+void updateApiStatus();
 
 function localDate(offsetDays) {
   const date = new Date();
@@ -258,7 +288,17 @@ form.addEventListener("submit", async (event) => {
     renderAirlineFilters();
     setFiltersEnabled(offers.length > 0);
     maxPrice.disabled = offers.length === 0;
-    resultStatus.innerHTML = `<span class="status-spark">✳</span> ${offers.length ? "Live fares updated just now" : "Search complete"}`;
+    if (payload.dataMode === "production") {
+      apiStatus.classList.remove("status-test", "status-offline");
+      apiStatus.classList.add("status-live");
+      apiStatusLabel.textContent = "LIVE RESULTS";
+      resultStatus.innerHTML = `<span class="status-spark">✳</span> ${offers.length ? "Production fares received just now" : "No production fares found for these dates"}`;
+    } else {
+      apiStatus.classList.remove("status-live", "status-offline");
+      apiStatus.classList.add("status-test");
+      apiStatusLabel.textContent = "TEST DATA";
+      resultStatus.textContent = "Test inventory returned—not live fares.";
+    }
     if (offers.length) {
       const maximum = Math.max(100, Math.ceil(Math.max(...offers.map((offer) => offer.price)) / 50) * 50);
       maxPrice.max = String(maximum);

@@ -7,6 +7,7 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT || 3000);
 const allowedAmadeusHosts = new Set(["api.amadeus.com", "test.api.amadeus.com"]);
 const baseUrl = new URL(process.env.AMADEUS_BASE_URL || "https://api.amadeus.com");
+const dataMode = baseUrl.hostname === "api.amadeus.com" ? "production" : "test";
 
 if (baseUrl.protocol !== "https:" || !allowedAmadeusHosts.has(baseUrl.hostname)) {
   throw new Error("AMADEUS_BASE_URL must use https://api.amadeus.com or https://test.api.amadeus.com");
@@ -162,11 +163,35 @@ async function searchFlights(search) {
     offers: (payload.data || []).map((offer) => normalizeOffer(offer, payload.dictionaries || {})),
     currency: search.currencyCode,
     count: payload.meta?.count || 0,
+    provider: "Amadeus",
+    dataMode,
+    fetchedAt: new Date().toISOString(),
   };
 }
 
 async function handleRequest(request, response) {
   const url = new URL(request.url, `http://${request.headers.host}`);
+
+  if (request.method === "GET" && url.pathname === "/api/status") {
+    try {
+      await getAccessToken();
+      sendJson(response, 200, {
+        provider: "Amadeus",
+        dataMode,
+        authenticated: true,
+        liveSearchReady: dataMode === "production",
+      });
+    } catch (error) {
+      sendJson(response, error.status || 503, {
+        provider: "Amadeus",
+        dataMode,
+        authenticated: false,
+        liveSearchReady: false,
+        error: error.message || "Amadeus API is unavailable.",
+      });
+    }
+    return;
+  }
 
   if (request.method === "POST" && url.pathname === "/api/flight-search") {
     let body = "";

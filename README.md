@@ -13,3 +13,5 @@ The default API URL uses Amadeus production inventory. Production credentials an
 ## API
 
 `POST /api/flight-search` accepts `origin`, `destination`, `departureDate`, optional `returnDate`, `adults` (1–9), and `travelClass` (`ECONOMY`, `PREMIUM_ECONOMY`, `BUSINESS`, or `FIRST`). It returns normalized flight offers; provider credentials are never sent to the browser.
+
+`GET /api/status` checks Amadeus authentication and reports whether production live searches are ready. Search responses include `provider`, `dataMode` (`production` or `test`), and `fetchedAt`; test inventory is never labeled as live fares.

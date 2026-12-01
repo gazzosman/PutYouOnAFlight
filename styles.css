@@ -26,7 +26,10 @@ button, select { cursor: pointer; }
 .topbar-right { display: flex; gap: 35px; align-items: center; }
 .live-indicator, .top-link { font: 500 10px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
 .live-indicator { display: flex; align-items: center; gap: 8px; color: #63726a; }
-.live-indicator > span { width: 7px; height: 7px; border-radius: 50%; background: #88bd4d; box-shadow: 0 0 0 4px #e8f0db; }
+.live-indicator > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: #88bd4d; box-shadow: 0 0 0 4px #e8f0db; }
+.live-indicator.status-live > span:first-child { background: #88bd4d; box-shadow: 0 0 0 4px #e8f0db; }
+.live-indicator.status-test > span:first-child { background: #daa752; box-shadow: 0 0 0 4px #f6efdf; }
+.live-indicator.status-offline > span:first-child { background: #c97b6b; box-shadow: 0 0 0 4px #f5e8e4; }
 .top-link { color: var(--ink); text-decoration: none; letter-spacing: .01em; font-family: var(--sans); font-size: 12px; text-transform: none; }
 .top-link span { margin-left: 6px; color: #83aa4e; }
 .hero { position: relative; min-height: 548px; padding: 73px 7.1% 0; overflow: visible; background: #243a32; color: #fff; }
